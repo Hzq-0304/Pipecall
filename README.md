@@ -122,3 +122,25 @@ npm run ci:smoke
 ```
 
 This Linux/WSL-oriented smoke check generates `basic`, `custom_struct`, and `nested_types`, compiles each generated C++17 project, runs each sample, and confirms `examples/invalid_type.yaml` fails during generation.
+
+## UI Prototype
+
+The UI is currently a Vite + React + TypeScript prototype under `ui/`.
+
+```bash
+npm run ui:dev
+```
+
+Current UI support:
+
+- New file page
+- Task type selection
+- Function-style communication editor shell
+- Disabled IO interaction entry
+- Theme system interfaces for light/dark mode and primary/secondary color schemes
+
+Current UI limits:
+
+- No direct C++ generation inside the UI
+- No Windows Runner
+- No OJ Adapter

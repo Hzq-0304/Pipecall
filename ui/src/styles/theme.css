@@ -1,0 +1,13 @@
+:root {
+  color-scheme: light;
+}
+
+.theme-root {
+  min-height: 100vh;
+  background: var(--pc-bg);
+  color: var(--pc-text);
+}
+
+.theme-root[data-theme-mode="dark"] {
+  color-scheme: dark;
+}
