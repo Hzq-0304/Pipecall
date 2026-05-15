@@ -1,0 +1,31 @@
+{
+  "name": "pipecall",
+  "version": "0.1.2",
+  "description": "Generate fork/pipe based C++17 graders for OI communication tasks.",
+  "main": "dist/index.js",
+  "bin": {
+    "pipecall": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "ci:smoke": "bash scripts/ci-smoke.sh"
+  },
+  "keywords": [
+    "oi",
+    "grader",
+    "pipe",
+    "fork",
+    "luogu"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

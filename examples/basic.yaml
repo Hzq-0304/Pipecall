@@ -1,0 +1,47 @@
+task:
+  name: basic_comm
+
+types: []
+
+variables:
+  - type: string
+    name: S
+  - type: string
+    name: T
+  - type: int
+    name: X
+  - type: int
+    name: ans
+
+roles:
+  - name: Alice
+    signature: "int Alice(string S)"
+    return:
+      type: int
+      name: X
+
+  - name: Bob
+    signature: "int Bob(string T, int X)"
+    return:
+      type: int
+      name: ans
+
+main_flow:
+  - type: read_input
+    code: |
+      cin >> S >> T;
+
+  - type: run_role
+    role: Alice
+    args: [S]
+    result: X
+
+  - type: run_role
+    role: Bob
+    args: [T, X]
+    result: ans
+
+  - type: final_check
+    code: |
+      if (ans == 0) accepted();
+      else wrong_answer("wrong answer");

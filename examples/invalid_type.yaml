@@ -1,0 +1,31 @@
+task:
+  name: invalid_type_examples
+
+types:
+  - name: BadStruct
+    kind: struct
+    fields:
+      - type: std::mutex
+        name: lock
+      - type: std::fstream
+        name: file
+
+variables:
+  - type: int*
+    name: ptr
+  - type: int&
+    name: ref
+  - type: std::thread
+    name: worker
+
+roles:
+  - name: Alice
+    signature: "int* Alice(int* ptr)"
+    return:
+      type: int*
+      name: ptr
+
+main_flow:
+  - type: raw_code
+    code: |
+      failed("invalid_type.yaml should be rejected during generation");

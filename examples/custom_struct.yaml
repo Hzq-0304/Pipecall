@@ -1,0 +1,67 @@
+task:
+  name: custom_struct_comm
+
+types:
+  - name: Answer
+    kind: struct
+    fields:
+      - type: int
+        name: pos
+      - type: vector<int>
+        name: path
+      - type: string
+        name: message
+
+variables:
+  - type: int
+    name: n
+  - type: Answer
+    name: single
+  - type: vector<Answer>
+    name: all_answers
+  - type: int
+    name: verdict
+
+roles:
+  - name: Alice
+    signature: "Answer Alice(int n)"
+    return:
+      type: Answer
+      name: single
+
+  - name: Bob
+    signature: "vector<Answer> Bob(Answer single)"
+    return:
+      type: vector<Answer>
+      name: all_answers
+
+  - name: Check
+    signature: "int Check(vector<Answer> all_answers)"
+    return:
+      type: int
+      name: verdict
+
+main_flow:
+  - type: read_input
+    code: |
+      cin >> n;
+
+  - type: run_role
+    role: Alice
+    args: [n]
+    result: single
+
+  - type: run_role
+    role: Bob
+    args: [single]
+    result: all_answers
+
+  - type: run_role
+    role: Check
+    args: [all_answers]
+    result: verdict
+
+  - type: final_check
+    code: |
+      if (verdict == 0) accepted();
+      else wrong_answer("custom struct check failed");

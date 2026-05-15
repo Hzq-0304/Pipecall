@@ -1,0 +1,71 @@
+task:
+  name: nested_types_comm
+
+types: []
+
+variables:
+  - type: int
+    name: n
+  - type: vector<vector<int>>
+    name: matrix
+  - type: vector<pair<int,int>>
+    name: edges
+  - type: pair<string, vector<int>>
+    name: summary
+  - type: int
+    name: verdict
+
+roles:
+  - name: Alice
+    signature: "vector<vector<int>> Alice(int n)"
+    return:
+      type: vector<vector<int>>
+      name: matrix
+
+  - name: Bob
+    signature: "vector<pair<int,int>> Bob(vector<vector<int>> matrix)"
+    return:
+      type: vector<pair<int,int>>
+      name: edges
+
+  - name: Carol
+    signature: "pair<string, vector<int>> Carol(vector<pair<int,int>> edges, int n)"
+    return:
+      type: pair<string, vector<int>>
+      name: summary
+
+  - name: Judge
+    signature: "int Judge(pair<string, vector<int>> summary)"
+    return:
+      type: int
+      name: verdict
+
+main_flow:
+  - type: read_input
+    code: |
+      cin >> n;
+
+  - type: run_role
+    role: Alice
+    args: [n]
+    result: matrix
+
+  - type: run_role
+    role: Bob
+    args: [matrix]
+    result: edges
+
+  - type: run_role
+    role: Carol
+    args: [edges, n]
+    result: summary
+
+  - type: run_role
+    role: Judge
+    args: [summary]
+    result: verdict
+
+  - type: final_check
+    code: |
+      if (verdict == 0) accepted();
+      else wrong_answer("nested type check failed");
